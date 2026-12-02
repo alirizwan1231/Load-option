@@ -358,7 +358,6 @@
           <div class="head-row">
             <div>
               <h1>New load option</h1>
-              <p>Fill the form — the text on the side builds itself, ready to copy &amp; send.</p>
             </div>
             <button type="button" class="btn-ghost" id="clearBtn">
               <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
@@ -383,8 +382,6 @@
                 <span>Custom truck type</span>
                 <input class="input" id="customTruckType" type="text" placeholder="e.g. Gooseneck, Sprinter Van, RGN…" maxlength="48" autocomplete="off" aria-label="Custom truck type" />
               </label>
-              <p class="hint" id="customTruckHint" hidden>Type the exact name — it will show on the ticket and in the copied text.</p>
-              <p class="hint">Length is optional — when filled, it shows with the truck type on the ticket, in the copied text, the image and saved loads (e.g. Dry Van · 53 ft).</p>
             </div>
           </section>
 
@@ -395,8 +392,6 @@
                 <span>Broker</span>
                 <select class="input" id="brokerSelect" aria-label="Broker"></select>
               </label>
-              <p class="hint" id="brokerMcHint" hidden></p>
-              <p class="hint" id="brokerNoneHint">Optional — pick a broker and its name &amp; MC number will show on the ticket, in the copied text, the PNG and saved loads.</p>
             </div>
           </section>
 
@@ -417,8 +412,6 @@
                 <span>Custom commodity</span>
                 <input class="input" id="customCommodity" type="text" placeholder="e.g. Auto parts, Hazmat, Oversize load…" maxlength="60" autocomplete="off" aria-label="Custom commodity type" />
               </label>
-              <p class="hint" id="customCommodityHint" hidden>Type the exact commodity — it will show on the ticket and in the copied text.</p>
-              <p class="hint">Both are optional — when filled, they show on the ticket, in the copied text, the PNG and saved loads. Pick “Custom” in the commodity list to type your own.</p>
             </div>
           </section>
 
@@ -434,12 +427,18 @@
                   </span>
                 </label>
                 <label class="field">
-                  <span>Time window (optional)</span>
+                  <span>Time window</span>
                   <input class="input" id="puWindow" type="text" placeholder="08:00 – 12:00" aria-label="Pickup time window" />
                 </label>
               </div>
+              <div class="seg" role="group" aria-label="Pickup entry mode">
+                <button type="button" id="puModeZipBtn" aria-pressed="true">By ZIP</button>
+                <button type="button" id="puModeCityBtn" aria-pressed="false">By city name</button>
+              </div>
+
+              <div id="puZipPane" class="stack" style="margin-top:0">
               <label class="field">
-                <span>Pickup ZIP code (real — used for miles &amp; nearby cities)</span>
+                <span>Pickup ZIP code</span>
                 <input class="input mono" id="puZip" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="60601" aria-label="Pickup ZIP code" />
               </label>
               <p class="hint" id="puLookupHint" hidden></p>
@@ -453,14 +452,11 @@
                   <input class="input mono upper" id="puState" type="text" maxlength="2" placeholder="IL" aria-label="Pickup state" />
                 </label>
               </div>
+              </div>
 
-              <div class="divider">
+              <div id="puCityPane" class="stack" style="margin-top:0" hidden>
                 <div>
-                  <p class="subhead">Or pick the pickup city from a list</p>
-                  <p class="hint">No ZIP handy, or the ZIP filled the wrong city? Choose the state and city yourself — the city's ZIP fills in automatically, so miles &amp; nearby cities still work.</p>
-                </div>
-                <div>
-                  <span class="field-label">Pickup state — tap, then type to search</span>
+                  <span class="field-label">Pickup state</span>
                   <div class="picker" id="puStatePicker">
                     <button type="button" class="input picker-btn" id="puStatePickerBtn" aria-label="Pickup state" aria-haspopup="listbox" aria-expanded="false">
                       <span id="puStatePickerLabel" class="placeholder">Select a state…</span>
@@ -469,27 +465,25 @@
                     <div class="picker-panel" id="puStatePickerPanel" hidden>
                       <div class="picker-search">
                         <svg class="ic dim-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                        <input id="puStateSearch" type="text" autocomplete="off" placeholder="Type to filter — I, Il, Ill…" aria-label="Search pickup states" />
+                        <input id="puStateSearch" type="text" autocomplete="off" placeholder="Search" aria-label="Search pickup states" />
                       </div>
                       <ul class="picker-list" id="puStateList" role="listbox" aria-label="Pickup states"></ul>
                     </div>
                   </div>
                 </div>
-                <p class="hint" id="puCityPickStateFirst">Pick the state first — every city in it then appears in the list below, no names to remember.</p>
                 <p class="hint" id="puCitiesLoading" role="status" hidden></p>
                 <div id="puCitiesFailed" hidden>
                   <p class="warn" id="puCitiesFailedText"></p>
                   <div style="margin-top:0.5rem">
                     <button type="button" class="btn-small" id="puCitiesRetryBtn" style="color:var(--text);font-weight:500">Retry loading cities</button>
                   </div>
-                  <p class="hint" style="margin-top:0.5rem">Or type the ZIP above instead.</p>
                 </div>
                 <div id="puCitySelectWrap" class="stack" style="margin-top:0" hidden>
                   <div>
                     <span class="field-label">Search cities</span>
                     <div class="filter-box">
                       <svg class="ic dim-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                      <input id="puCityFilter" type="text" autocomplete="off" placeholder="Type part of a name — e.g. chi" aria-label="Search pickup cities" />
+                      <input id="puCityFilter" type="text" autocomplete="off" placeholder="Search" aria-label="Search pickup cities" />
                     </div>
                   </div>
                   <label class="field">
@@ -498,13 +492,11 @@
                   </label>
                   <p class="warn" id="puCityFilterEmpty" hidden></p>
                 </div>
-                <p class="selected-note" id="puCitySelectedNote" hidden></p>
               </div>
 
               <div class="divider">
                 <div>
                   <p class="subhead">Pickup shown to carrier</p>
-                  <p class="hint">Present a city within 100 mi of the real ZIP instead of showing the ZIP itself — that city's distance becomes the deadhead.</p>
                 </div>
                 <div class="chip-row" id="presChipRow" hidden>
                   <span class="pill">
@@ -513,7 +505,6 @@
                   </span>
                   <button type="button" class="btn-small" id="presClearBtn">Clear</button>
                 </div>
-                <p class="hint" id="presNoneHint">No presented city yet — the text will show the pickup city &amp; ZIP until you pick one.</p>
                 <div class="grid-city">
                   <label class="field">
                     <span>Presented city</span>
@@ -525,23 +516,21 @@
                   </label>
                 </div>
                 <button type="button" class="btn-block" id="nearbyBtn">Find cities within 100 mi of pickup</button>
-                <p class="hint" id="nearbyNeedZip">Enter the 5-digit pickup ZIP first.</p>
-                <p class="warn" id="nearbyError" hidden>Nearby cities couldn't load — type a presented city above instead.</p>
+                <p class="warn" id="nearbyError" hidden>Nearby cities couldn't load</p>
                 <div class="nearby-list" id="nearbyList" hidden>
                   <button type="button" class="nearby-item" id="exactCityBtn">
                     <span>
                       <span class="nm" id="exactCityName">Use exact ZIP city</span>
-                      <span class="sub">Presents the real pickup city, no deadhead added</span>
                     </span>
                     <span class="sub" id="exactCityZip"></span>
                   </button>
                   <div class="filter-box">
                     <svg class="ic dim-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                    <input id="nearbyFilter" type="text" autocomplete="off" placeholder="Search these cities — e.g. evan" aria-label="Search nearby pickup cities" />
+                    <input id="nearbyFilter" type="text" autocomplete="off" placeholder="Search" aria-label="Search nearby pickup cities" />
                   </div>
                   <div class="nearby-scroll" id="nearbyScroll"></div>
                   <p class="hint" id="nearbyFilterEmpty" hidden></p>
-                  <p class="hint" id="nearbyEmpty" hidden>No other cities found within 100 mi of this ZIP — use the exact city or type a presented city above.</p>
+                  <p class="hint" id="nearbyEmpty" hidden>No cities found within 100 mi</p>
                 </div>
               </div>
             </div>
@@ -559,7 +548,7 @@
                   </span>
                 </label>
                 <label class="field">
-                  <span>Time window (optional)</span>
+                  <span>Time window</span>
                   <input class="input" id="doWindow" type="text" placeholder="By 17:00" aria-label="Drop-off time window" />
                 </label>
               </div>
@@ -589,7 +578,7 @@
 
               <div id="doCityPane" class="stack" style="margin-top:0" hidden>
                 <div>
-                  <span class="field-label">Drop-off state — tap, then type to search</span>
+                  <span class="field-label">Drop-off state</span>
                   <div class="picker" id="statePicker">
                     <button type="button" class="input picker-btn" id="statePickerBtn" aria-label="Drop-off state" aria-haspopup="listbox" aria-expanded="false">
                       <span id="statePickerLabel" class="placeholder">Select a state…</span>
@@ -598,27 +587,25 @@
                     <div class="picker-panel" id="statePickerPanel" hidden>
                       <div class="picker-search">
                         <svg class="ic dim-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                        <input id="stateSearch" type="text" autocomplete="off" placeholder="Type to filter — T, Te, Tex…" aria-label="Search states" />
+                        <input id="stateSearch" type="text" autocomplete="off" placeholder="Search" aria-label="Search states" />
                       </div>
                       <ul class="picker-list" id="stateList" role="listbox" aria-label="States"></ul>
                     </div>
                   </div>
                 </div>
-                <p class="hint" id="cityPickStateFirst">Pick the state first — every city in it then appears in the list below, no names to remember.</p>
                 <p class="hint" id="citiesLoading" role="status" hidden></p>
                 <div id="citiesFailed" hidden>
                   <p class="warn" id="citiesFailedText"></p>
                   <div style="margin-top:0.5rem">
                     <button type="button" class="btn-small" id="citiesRetryBtn" style="color:var(--text);font-weight:500">Retry loading cities</button>
                   </div>
-                  <p class="hint" style="margin-top:0.5rem">Or use the By ZIP tab above.</p>
                 </div>
                 <div id="citySelectWrap" class="stack" style="margin-top:0" hidden>
                   <div>
-                    <span class="field-label">Filter cities (optional)</span>
+                    <span class="field-label">Filter cities</span>
                     <div class="filter-box">
                       <svg class="ic dim-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                      <input id="cityFilter" type="text" autocomplete="off" placeholder="Type part of a name — e.g. dal" aria-label="Filter drop-off cities" />
+                      <input id="cityFilter" type="text" autocomplete="off" placeholder="Search" aria-label="Filter drop-off cities" />
                     </div>
                   </div>
                   <label class="field">
@@ -627,8 +614,6 @@
                   </label>
                   <p class="warn" id="cityFilterEmpty" hidden></p>
                 </div>
-                <p class="selected-note" id="citySelectedNote" hidden></p>
-                <p class="hint" id="cityPickHint" hidden>Picking a city fills in its ZIP automatically, so road miles can calculate.</p>
               </div>
             </div>
           </section>
@@ -654,12 +639,12 @@
                   <input class="input mono" id="totalRate" type="text" inputmode="decimal" placeholder="2,500" aria-label="Total rate in dollars" />
                 </label>
               </div>
-              <p class="hint" id="routeStatus" role="status">Enter both ZIPs and road miles fill in automatically. Type miles + one rate — the other rate calculates itself.</p>
+              <p class="hint" id="routeStatus" role="status" hidden></p>
               <div>
                 <button type="button" class="btn-small" id="recalcBtn" style="color:var(--text);font-weight:500" disabled>Recalculate road miles</button>
               </div>
               <label class="field">
-                <span>Notes (optional)</span>
+                <span>Notes</span>
                 <input class="input" id="notes" type="text" placeholder="e.g. FCFS, tarps required, no touch freight" aria-label="Notes" />
               </label>
             </div>
@@ -709,7 +694,6 @@
           </div>
 
           <div>
-            <p class="text-label">Copy &amp; send this text</p>
             <pre class="share" id="shareText"></pre>
           </div>
 
@@ -731,7 +715,6 @@
               <span id="saveLabel">Save load</span>
             </button>
           </div>
-          <p class="save-note">Copy the text or copy the image directly and paste it anywhere — WhatsApp, email, or a load board. Save keeps the load in this browser so the next similar one takes seconds.</p>
         </div>
       </div>
 
@@ -776,13 +759,13 @@
 
       function $(id) { return document.getElementById(id); }
       var els = {};
-      ["truckType","truckLength","customTruckWrap","customTruckType","customTruckHint","brokerSelect","brokerMcHint","brokerNoneHint","loadWeight","commoditySelect","customCommodityWrap","customCommodity","customCommodityHint","puDate","puWindow","puZip","puLookupHint","puCity","puState",
+      ["truckType","truckLength","customTruckWrap","customTruckType","brokerSelect","loadWeight","commoditySelect","customCommodityWrap","customCommodity","puDate","puWindow","puModeZipBtn","puModeCityBtn","puZipPane","puCityPane","puZip","puLookupHint","puCity","puState",
        "puStatePicker","puStatePickerBtn","puStatePickerLabel","puStatePickerPanel","puStateSearch","puStateList",
-       "puCityPickStateFirst","puCitiesLoading","puCitiesFailed","puCitiesFailedText","puCitiesRetryBtn","puCitySelectWrap","puCityFilter","puCitySelect","puCitySelectLabel","puCityFilterEmpty","puCitySelectedNote",
-       "presChipRow","presChipText","presNoneHint","presCity","presState","nearbyBtn","nearbyNeedZip","nearbyError","nearbyList","exactCityBtn","exactCityName","exactCityZip","nearbyFilter","nearbyScroll","nearbyFilterEmpty","nearbyEmpty",
+       "puCitiesLoading","puCitiesFailed","puCitiesFailedText","puCitiesRetryBtn","puCitySelectWrap","puCityFilter","puCitySelect","puCitySelectLabel","puCityFilterEmpty",
+       "presChipRow","presChipText","presCity","presState","nearbyBtn","nearbyError","nearbyList","exactCityBtn","exactCityName","exactCityZip","nearbyFilter","nearbyScroll","nearbyFilterEmpty","nearbyEmpty",
        "doDate","doWindow","modeZipBtn","modeCityBtn","doZipPane","doCityPane","doZip","doLookupHint","doCity","doState",
        "statePicker","statePickerBtn","statePickerLabel","statePickerPanel","stateSearch","stateList",
-       "cityPickStateFirst","citiesLoading","citiesFailed","citiesFailedText","citySelectWrap","cityFilter","citySelect","citySelectLabel","cityFilterEmpty","citySelectedNote","cityPickHint",
+       "citiesLoading","citiesFailed","citiesFailedText","citySelectWrap","cityFilter","citySelect","citySelectLabel","cityFilterEmpty",
        "loadedMiles","deadhead","ratePerMile","totalRate","routeStatus","recalcBtn","notes",
        "tkTruck","tkTotalWrap","tkTotal","tkPuWhen","tkPuCity","tkPuZip","tkDoWhen","tkDoCity","tkDoZip","tkMiles","tkDh","tkRpm","tkBroker","tkBrokerText","tkLoad","tkLoadText","tkNotes","tkNotesText",
        "shareText","copyBtn","copyLabel","copyImgBtn","copyImgLabel","pngBtn","pngLabel","saveBtn","saveLabel","recentList","toast","clearBtn","presClearBtn","citiesRetryBtn"
@@ -908,6 +891,7 @@
         loadedMiles: "", deadhead: "", ratePerMile: "", totalRate: "", notes: "" };
       var form = Object.assign({}, EMPTY_FORM);
       var doMode = "zip";
+      var puMode = "zip";
       var lastRateEdit = "rpm";
       var milesManual = false;
       var autoPair = "";
@@ -1029,15 +1013,9 @@
       }
       function renderRouteStatus() {
         var el = els.routeStatus;
-        if (routeState.kind === "loading") el.textContent = "Calculating road miles " + form.puZip + " → " + form.doZip + "…";
-        else if (routeState.kind === "done") el.textContent = "Auto: " + fmtNum(routeState.miles) + " road miles" + (routeState.durationMinutes != null ? " · ~" + fmtDuration(routeState.durationMinutes) + " drive" : "") + " — routed ZIP-centre to ZIP-centre. Google may differ by a few miles if it pins a different spot in the city; tap Recalculate if it looks off, or edit the miles.";
-        else if (routeState.kind === "estimate") el.textContent = routeState.pending
-          ? "Filled an estimated " + fmtNum(routeState.miles) + " mi right away — checking the exact road miles…"
-          : "Routing service unreachable — filled an estimated " + fmtNum(routeState.miles) + " mi (from straight-line distance). Edit the miles if your routing differs.";
-        else if (routeState.kind === "error") el.textContent = "Road miles couldn't be calculated for these ZIPs — check both ZIPs, or type the miles in manually.";
-        else if (routeState.kind === "manual") el.textContent = "Manual miles — change either ZIP to recalculate automatically.";
-        else el.textContent = "Enter both ZIPs and road miles fill in automatically. Type miles + one rate — the other rate calculates itself.";
-        el.className = routeState.kind === "error" ? "warn" : "hint";
+        if (!el) return;
+        el.hidden = true;
+        el.textContent = "";
       }
       function renderPreview() {
         var n = nums();
@@ -1050,9 +1028,6 @@
         var bLine = brokerLine();
         if (bLine) { els.tkBroker.hidden = false; els.tkBrokerText.textContent = bLine; }
         else els.tkBroker.hidden = true;
-        els.brokerMcHint.hidden = !bLine;
-        els.brokerNoneHint.hidden = !!bLine;
-        if (bLine) els.brokerMcHint.textContent = brokerLine() + " — shown on the ticket and in the copied text.";
         els.tkMiles.textContent = n.miles != null ? fmtNum(n.miles) + " MI" : "—";
         els.tkDh.textContent = n.deadhead != null ? fmtNum(n.deadhead) + " MI" : "—";
         els.tkRpm.textContent = n.rpm != null ? fmtRate(n.rpm) : "—";
@@ -1069,19 +1044,12 @@
         /* presented pickup chip */
         var hasPres = form.presCity.trim() !== "";
         els.presChipRow.hidden = !hasPres;
-        els.presNoneHint.hidden = hasPres;
         if (hasPres) {
-          els.presNoneHint.textContent = "";
           els.presChipText.textContent = presentedPlace() + (n.deadhead != null ? " · DH " + fmtNum(n.deadhead) + " mi" : "");
-        } else {
-          els.presNoneHint.textContent = form.puCity
-            ? "No presented city yet — the text will show " + (form.puCity + ", " + form.puState + " " + form.puZip).trim() + " until you pick one."
-            : "No presented city yet — the text will show the pickup city & ZIP until you pick one.";
         }
         els.recalcBtn.disabled = !(/^\d{5}$/.test(form.puZip) && /^\d{5}$/.test(form.doZip)) || routeState.kind === "loading";
         els.nearbyBtn.disabled = !/^\d{5}$/.test(form.puZip) || nearbyState.kind === "loading";
-        els.nearbyBtn.textContent = nearbyState.kind === "loading" ? "Searching cities within " + NEARBY_RADIUS_MI + " mi…" : "Find cities within " + NEARBY_RADIUS_MI + " mi of pickup";
-        els.nearbyNeedZip.hidden = /^\d{5}$/.test(form.puZip);
+        els.nearbyBtn.textContent = nearbyState.kind === "loading" ? "Searching…" : "Find cities within " + NEARBY_RADIUS_MI + " mi of pickup";
         renderRouteStatus();
         renderNearby();
         renderCityPane();
@@ -1098,10 +1066,8 @@
         els.customCommodity.value = form.customCommodity || "";
         var isCustomCommodity = form.commodity === CUSTOM_COMMODITY;
         els.customCommodityWrap.hidden = !isCustomCommodity;
-        els.customCommodityHint.hidden = !isCustomCommodity;
         var isCustom = form.truckType === CUSTOM_TRUCK;
         els.customTruckWrap.hidden = !isCustom;
-        els.customTruckHint.hidden = !isCustom;
         els.puDate.value = form.puDate; els.puWindow.value = form.puWindow;
         els.puZip.value = form.puZip; els.puCity.value = form.puCity; els.puState.value = form.puState;
         els.presCity.value = form.presCity; els.presState.value = form.presState;
@@ -1114,6 +1080,10 @@
         els.modeCityBtn.setAttribute("aria-pressed", doMode === "city" ? "true" : "false");
         els.doZipPane.hidden = doMode !== "zip";
         els.doCityPane.hidden = doMode !== "city";
+        els.puModeZipBtn.setAttribute("aria-pressed", puMode === "zip" ? "true" : "false");
+        els.puModeCityBtn.setAttribute("aria-pressed", puMode === "city" ? "true" : "false");
+        els.puZipPane.hidden = puMode !== "zip";
+        els.puCityPane.hidden = puMode !== "city";
       }
       function update(patch, skip) {
         Object.assign(form, patch);
@@ -1211,9 +1181,9 @@
       function makeZipLookup(getZip, hintEl, apply) {
         var timer = null, status = "idle", token = 0;
         function setHint() {
-          if (status === "loading") { hintEl.hidden = false; hintEl.className = "hint"; hintEl.textContent = "Looking up city & state…"; }
-          else if (status === "notfound") { hintEl.hidden = false; hintEl.className = "warn"; hintEl.textContent = "ZIP not found — check the code, or type the city & state below."; }
-          else if (status === "failed") { hintEl.hidden = false; hintEl.className = "warn"; hintEl.textContent = "City lookup failed — connection problem, not a wrong ZIP. It retries on its own; or type the city & state below."; }
+          if (status === "loading") { hintEl.hidden = false; hintEl.className = "hint"; hintEl.textContent = "Looking up…"; }
+          else if (status === "notfound") { hintEl.hidden = false; hintEl.className = "warn"; hintEl.textContent = "ZIP not found"; }
+          else if (status === "failed") { hintEl.hidden = false; hintEl.className = "warn"; hintEl.textContent = "Lookup failed"; }
           else hintEl.hidden = true;
         }
         function attempt(zip, attemptNo) {
@@ -1371,7 +1341,7 @@
         els.nearbyEmpty.hidden = nearbyState.cities.length !== 0;
         els.nearbyFilterEmpty.hidden = !(nq && nearbyState.cities.length !== 0 && shownCities.length === 0);
         if (nq && nearbyState.cities.length !== 0 && shownCities.length === 0) {
-          els.nearbyFilterEmpty.textContent = "No city within " + NEARBY_RADIUS_MI + " mi matches “" + els.nearbyFilter.value + "” — clear the search to see all " + nearbyState.cities.length + " cities.";
+          els.nearbyFilterEmpty.textContent = "No match";
         }
       }
       function pickPresented(city, state, dh) {
@@ -1452,7 +1422,7 @@
         if (matches.length === 0) {
           var li2 = document.createElement("li");
           li2.className = "picker-empty";
-          li2.textContent = "No state matches “" + els.stateSearch.value + "”.";
+          li2.textContent = "No match";
           els.stateList.appendChild(li2);
         }
       }
@@ -1497,15 +1467,14 @@
       }
       function renderCityPane() {
         if (doMode !== "city") return;
-        els.cityPickStateFirst.hidden = !!cityState;
         els.citiesLoading.hidden = !(cityState && citiesStatus === "loading");
-        if (cityState && citiesStatus === "loading") els.citiesLoading.textContent = "Loading cities of " + cityState + "…";
+        if (cityState && citiesStatus === "loading") els.citiesLoading.textContent = "Loading…";
         els.citiesFailed.hidden = !(cityState && citiesStatus === "failed");
-        if (cityState && citiesStatus === "failed") els.citiesFailedText.textContent = "The city list for " + cityState + " couldn't load.";
+        if (cityState && citiesStatus === "failed") els.citiesFailedText.textContent = "Couldn't load cities";
         var showSelect = !!(cityState && stateCities && citiesStatus === "done");
         els.citySelectWrap.hidden = !showSelect;
         if (showSelect) {
-          els.citySelectLabel.textContent = "Drop-off city — " + stateCities.length + " cities in " + cityState + ", pick one";
+          els.citySelectLabel.textContent = "Drop-off city";
           var vis = visibleCities();
           var q = els.cityFilter.value.trim().toLowerCase();
           var current = (form.doCity && form.doState === cityState) ? form.doCity : "";
@@ -1516,7 +1485,7 @@
             els.citySelect.innerHTML = "";
             var ph = document.createElement("option");
             ph.value = "";
-            ph.textContent = q ? vis.length + " cities match — choose one…" : "Choose a city…";
+            ph.textContent = "Choose a city…";
             els.citySelect.appendChild(ph);
             if (current && !pickedVisible) {
               var cur = document.createElement("option");
@@ -1531,13 +1500,8 @@
             els.citySelect.value = current;
           }
           els.cityFilterEmpty.hidden = !(q && vis.length === 0);
-          if (q && vis.length === 0) els.cityFilterEmpty.textContent = "No city in " + cityState + " matches “" + els.cityFilter.value + "” — clear the filter to see the full list.";
+          if (q && vis.length === 0) els.cityFilterEmpty.textContent = "No match";
         }
-        var hasPick = !!(form.doCity && form.doZip);
-        els.citySelectedNote.hidden = !hasPick;
-        if (hasPick) els.citySelectedNote.innerHTML = "Selected: <strong></strong> — loaded miles calculate to this ZIP automatically.";
-        if (hasPick) els.citySelectedNote.querySelector("strong").textContent = form.doCity + ", " + form.doState + " " + form.doZip;
-        els.cityPickHint.hidden = !(!hasPick && cityState && stateCities);
       }
       function pickCityFromList(entry) {
         milesManual = false;
@@ -1555,6 +1519,23 @@
           if (form.doState && known) cityState = form.doState;
           els.cityFilter.value = "";
           loadStateCities();
+        }
+        syncInputs(); renderPreview();
+      }
+
+      /* Pickup has ONE city/state entry area, switched like drop-off: the
+         typed ZIP + city/state fields and the state/city list picker are the
+         same single field set shown one way at a time, never both stacked. */
+      function switchPuMode(mode) {
+        puMode = mode;
+        if (mode === "city") {
+          var known = US_STATES.some(function (e) { return e[0] === form.puState; });
+          if (form.puState && known && puCityState !== form.puState) {
+            puCityState = form.puState;
+            els.puCityFilter.value = "";
+            renderPuStatePicker();
+          }
+          if (puCityState) loadPuStateCities();
         }
         syncInputs(); renderPreview();
       }
@@ -1591,7 +1572,7 @@
         if (matches.length === 0) {
           var li2 = document.createElement("li");
           li2.className = "picker-empty";
-          li2.textContent = "No state matches “" + els.puStateSearch.value + "”.";
+          li2.textContent = "No match";
           els.puStateList.appendChild(li2);
         }
       }
@@ -1628,15 +1609,14 @@
         return puStateCities.filter(function (c) { return c.city.toLowerCase().indexOf(q) !== -1; });
       }
       function renderPuCityPane() {
-        els.puCityPickStateFirst.hidden = !!puCityState;
         els.puCitiesLoading.hidden = !(puCityState && puCitiesStatus === "loading");
-        if (puCityState && puCitiesStatus === "loading") els.puCitiesLoading.textContent = "Loading cities of " + puCityState + "…";
+        if (puCityState && puCitiesStatus === "loading") els.puCitiesLoading.textContent = "Loading…";
         els.puCitiesFailed.hidden = !(puCityState && puCitiesStatus === "failed");
-        if (puCityState && puCitiesStatus === "failed") els.puCitiesFailedText.textContent = "The city list for " + puCityState + " couldn't load.";
+        if (puCityState && puCitiesStatus === "failed") els.puCitiesFailedText.textContent = "Couldn't load cities";
         var showSelect = !!(puCityState && puStateCities && puCitiesStatus === "done");
         els.puCitySelectWrap.hidden = !showSelect;
         if (showSelect) {
-          els.puCitySelectLabel.textContent = "Pickup city — " + puStateCities.length + " cities in " + puCityState + ", pick one";
+          els.puCitySelectLabel.textContent = "Pickup city";
           var vis = visiblePuCities();
           var q = els.puCityFilter.value.trim().toLowerCase();
           var current = (form.puCity && form.puState === puCityState) ? form.puCity : "";
@@ -1647,7 +1627,7 @@
             els.puCitySelect.innerHTML = "";
             var ph = document.createElement("option");
             ph.value = "";
-            ph.textContent = q ? vis.length + " cities match — choose one…" : "Choose a city…";
+            ph.textContent = "Choose a city…";
             els.puCitySelect.appendChild(ph);
             if (current && !pickedVisible) {
               var cur = document.createElement("option");
@@ -1662,16 +1642,8 @@
             els.puCitySelect.value = current;
           }
           els.puCityFilterEmpty.hidden = !(q && vis.length === 0);
-          if (q && vis.length === 0) els.puCityFilterEmpty.textContent = "No city in " + puCityState + " matches “" + els.puCityFilter.value + "” — clear the search to see the full list.";
+          if (q && vis.length === 0) els.puCityFilterEmpty.textContent = "No match";
         }
-        var pickedEntry = null;
-        if (puStateCities && form.puCity && form.puState === puCityState) {
-          puStateCities.forEach(function (c) { if (c.city === form.puCity) pickedEntry = c; });
-        }
-        var hasPick = !!(pickedEntry && form.puZip);
-        els.puCitySelectedNote.hidden = !hasPick;
-        if (hasPick) els.puCitySelectedNote.innerHTML = "Selected: <strong></strong> — its ZIP is filled in above, so miles &amp; nearby cities work as usual.";
-        if (hasPick) els.puCitySelectedNote.querySelector("strong").textContent = form.puCity + ", " + form.puState + " " + form.puZip;
       }
       function pickPuCityFromList(entry) {
         milesManual = false;
@@ -1724,7 +1696,7 @@
         loads.unshift(load);
         writeLoads(loads.slice(0, 50));
         renderRecent();
-        flash("Saved in this browser — reuse it anytime from Recent loads.");
+        flash("Saved");
       }
       function deleteLoad(id) {
         writeLoads(readLoads().filter(function (l) { return l.id !== id; }));
@@ -1756,6 +1728,7 @@
           notes: load.notes || ""
         };
         doMode = load.dropoffMode === "city" ? "city" : "zip";
+        puMode = "zip";
         doCoords = null;
         cityState = load.dropoffState || "";
         els.cityFilter.value = "";
@@ -1772,7 +1745,7 @@
         if (doMode === "city") loadStateCities();
         syncInputs(); renderPreview();
         window.scrollTo({ top: 0, behavior: "smooth" });
-        flash("Loaded into the form — change the dates and go.");
+        flash("Loaded");
       }
       var PIN_SVG = '<svg class="ic-lg pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>';
       var DUP_SVG = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
@@ -1784,10 +1757,7 @@
           var box = document.createElement("div");
           box.className = "empty-box";
           var p = document.createElement("p");
-          p.appendChild(document.createTextNode("No saved loads yet. Build one above and tap "));
-          var st = document.createElement("span"); st.className = "strong"; st.textContent = "Save load";
-          p.appendChild(st);
-          p.appendChild(document.createTextNode(" — repeat loads then take seconds with Reuse."));
+          p.textContent = "No saved loads yet.";
           box.appendChild(p);
           els.recentList.appendChild(box);
           return;
@@ -1999,9 +1969,9 @@
           a.download = "load-" + (form.puZip || "pickup") + "-to-" + (form.doZip || "drop") + ".png";
           document.body.appendChild(a); a.click(); a.remove();
           setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
-          flash("Image downloaded — ready to send.");
+          flash("Image downloaded");
         }).catch(function () {
-          flash("Image failed — use Copy text instead.");
+          flash("Image failed");
         }).then(function () {
           pngBusy = false; els.pngLabel.textContent = "PNG image"; els.pngBtn.disabled = false;
         });
@@ -2011,7 +1981,7 @@
       function copyTicketImage() {
         if (copyImgBusy) return;
         if (!navigator.clipboard || typeof navigator.clipboard.write !== "function" || typeof ClipboardItem === "undefined") {
-          flash("Copy image isn't supported in this browser — use PNG image to download instead.");
+          flash("Copy image not supported");
           return;
         }
         copyImgBusy = true; els.copyImgLabel.textContent = "Copying…"; els.copyImgBtn.disabled = true;
@@ -2031,11 +2001,11 @@
           : blobPromise.then(function (blob) { var p2 = {}; p2["image/png"] = blob; return navigator.clipboard.write([new ClipboardItem(p2)]); });
         writePromise.then(function () {
           els.copyImgLabel.textContent = "Copied!";
-          flash("Image copied — paste it anywhere.");
+          flash("Image copied");
           if (copyImgTimer) clearTimeout(copyImgTimer);
           copyImgTimer = setTimeout(function () { els.copyImgLabel.textContent = "Copy image"; }, 2000);
         }).catch(function () {
-          flash("Couldn't copy the image — use PNG image to download instead.");
+          flash("Couldn't copy image");
         }).then(function () {
           copyImgBusy = false; els.copyImgBtn.disabled = false;
           if (els.copyImgLabel.textContent === "Copying…") els.copyImgLabel.textContent = "Copy image";
@@ -2153,6 +2123,8 @@
 
       els.modeZipBtn.addEventListener("click", function () { switchDoMode("zip"); });
       els.modeCityBtn.addEventListener("click", function () { switchDoMode("city"); });
+      els.puModeZipBtn.addEventListener("click", function () { switchPuMode("zip"); });
+      els.puModeCityBtn.addEventListener("click", function () { switchPuMode("city"); });
 
       els.statePickerBtn.addEventListener("click", function () {
         pickerOpen = !pickerOpen;
@@ -2197,7 +2169,7 @@
       els.saveBtn.addEventListener("click", saveLoad);
       els.clearBtn.addEventListener("click", function () {
         form = Object.assign({}, EMPTY_FORM);
-        doMode = "zip"; doCoords = null; cityState = ""; stateCities = null; citiesStatus = "idle";
+        doMode = "zip"; puMode = "zip"; doCoords = null; cityState = ""; stateCities = null; citiesStatus = "idle";
         els.cityFilter.value = "";
         puCityState = ""; puStateCities = null; puCitiesStatus = "idle";
         els.puCityFilter.value = ""; els.nearbyFilter.value = "";
