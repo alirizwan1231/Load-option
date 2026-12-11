@@ -52,7 +52,7 @@
         line-height: 1.5;
       }
       button, [role="button"], select, summary,
-      input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      input:not([type="checkbox"], [type="radio"]) { min-height: 2.125rem; }
       button { font-family: inherit; cursor: pointer; }
       input[type="date"] { color-scheme: dark; }
       @media (prefers-color-scheme: light) {
@@ -64,16 +64,16 @@
          invisibly over the input, so tapping anywhere opens the calendar */
       .date-wrap { display: block; position: relative; }
       .date-wrap .input {
-        padding-right: 3rem; font-family: var(--font-mono); font-size: 0.9375rem;
+        padding-right: 2.5rem; font-family: var(--font-mono); font-size: 0.9375rem;
         letter-spacing: 0.01em; cursor: pointer;
       }
       .date-wrap .cal-ic {
         position: absolute; right: 0.5rem; top: 50%; transform: translateY(-50%);
         display: flex; align-items: center; justify-content: center;
-        width: 2rem; height: 2rem; border-radius: 0.375rem;
+        width: 1.75rem; height: 1.75rem; border-radius: 0.375rem;
         background: var(--accent); color: var(--accent-ink); pointer-events: none;
       }
-      .date-wrap .cal-ic svg { width: 1.125rem; height: 1.125rem; }
+      .date-wrap .cal-ic svg { width: 1rem; height: 1rem; }
       .date-wrap:focus-within .input { border-color: var(--accent); }
       input[type="date"] { position: relative; }
       input[type="date"]::-webkit-calendar-picker-indicator {
@@ -86,16 +86,16 @@
         .date-wrap .input { padding-right: 0.75rem; }
       }
 
-      main { margin: 0 auto; width: 100%; max-width: 72rem; padding: 1.25rem 1rem 4rem; }
-      .layout { display: grid; align-items: start; gap: 1.5rem; }
+      main { margin: 0 auto; width: 100%; max-width: 72rem; padding: 1rem 1rem 3rem; }
+      .layout { display: grid; align-items: start; gap: 1rem; }
       @media (min-width: 1024px) {
         .layout { grid-template-columns: minmax(0, 1fr) 400px; }
-        .preview-col { position: sticky; top: 1.25rem; }
+        .preview-col { position: sticky; top: 1rem; }
       }
-      .form-col, .preview-col { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+      .form-col, .preview-col { display: flex; flex-direction: column; gap: 0.625rem; min-width: 0; }
 
       .head-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 0.75rem; padding: 0 0.25rem; }
-      h1 { font-family: var(--font-display); font-size: 1.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; margin: 0; line-height: 1.1; }
+      h1 { font-family: var(--font-display); font-size: 1.5rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; margin: 0; line-height: 1.1; }
       .head-row p { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--dim); }
       .btn-ghost {
         display: inline-flex; align-items: center; gap: 0.375rem; flex-shrink: 0;
@@ -105,31 +105,48 @@
 
       .card {
         border: 1px solid var(--border); background: var(--surface);
-        border-radius: var(--radius); padding: 1rem;
+        border-radius: var(--radius); padding: 0.75rem 0.875rem;
       }
       .card h2 {
-        font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500;
-        text-transform: uppercase; letter-spacing: 0.22em; color: var(--dim); margin: 0;
+        font-family: var(--font-mono); font-size: 0.6875rem; font-weight: 500;
+        text-transform: uppercase; letter-spacing: 0.18em; color: var(--dim); margin: 0;
       }
-      .card .stack { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
+      .card .stack { margin-top: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
 
       label.field { display: block; }
       label.field > span, .field-label {
-        display: block; margin-bottom: 0.25rem; font-size: 0.875rem; font-weight: 500;
+        display: block; margin-bottom: 0.1875rem; font-size: 0.75rem; font-weight: 600; color: var(--dim);
       }
       .input {
         width: 100%; border-radius: 0.375rem; border: 1px solid var(--border);
-        background: var(--surface-2); padding: 0.5rem 0.75rem; font-size: 1rem;
+        background: var(--surface-2); padding: 0.4375rem 0.625rem; font-size: 1rem;
         color: var(--text); outline: none; font-family: inherit;
       }
       .input:focus { border-color: var(--accent); }
       .input.mono { font-family: var(--font-mono); }
       .input.upper { text-transform: uppercase; }
-      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
-      .grid-city { display: grid; grid-template-columns: 1fr 84px; gap: 0.75rem; }
+      .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .grid-city { display: grid; grid-template-columns: 1fr 84px; gap: 0.5rem; }
+      /* compact rows: 2-3 fields on one line, wrapping only when narrow */
+      .row-flex { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      .row-flex > * { min-width: 0; }
+      .f1 { flex: 1 1 150px; }
+      .f12 { flex: 1.2 1 170px; }
+      .f15 { flex: 1.5 1 210px; }
+      .f2 { flex: 2 1 300px; }
+      .f-narrow { flex: 0 1 104px; }
+      .f-state { flex: 0 1 92px; }
+      .align-end { align-self: flex-end; }
+      .row-flex .btn-block { width: auto; }
+      .row-zip { display: grid; grid-template-columns: 0.85fr 1.5fr 0.55fr; gap: 0.5rem; }
+      .grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.5rem; }
+      @media (max-width: 640px) {
+        .grid4 { grid-template-columns: 1fr 1fr; }
+        .row-zip { grid-template-columns: 88px minmax(0, 1fr) 60px; gap: 0.375rem; }
+      }
       .hint { font-size: 0.875rem; color: var(--dim); margin: 0; }
       .warn { font-size: 0.875rem; color: var(--accent); margin: 0; }
-      .divider { border-top: 1px dashed var(--border); padding-top: 0.75rem; display: flex; flex-direction: column; gap: 0.75rem; }
+      .divider { border-top: 1px dashed var(--border); padding-top: 0.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
       .subhead { font-size: 0.875rem; font-weight: 500; margin: 0; }
       .subhead + p { margin-top: 0.125rem; }
 
@@ -140,13 +157,13 @@
       }
       .seg button {
         border: none; background: transparent; border-radius: 0.25rem;
-        padding: 0.375rem 0.75rem; font-size: 0.875rem; font-weight: 600; color: var(--dim);
+        padding: 0.3125rem 0.5rem; font-size: 0.8125rem; font-weight: 600; color: var(--dim);
       }
       .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 
       .btn-block {
         width: 100%; border: 1px solid var(--border); background: var(--surface-2);
-        color: var(--text); border-radius: 0.375rem; padding: 0.5rem 0.75rem;
+        color: var(--text); border-radius: 0.375rem; padding: 0.4375rem 0.625rem;
         font-size: 0.875rem; font-weight: 600;
       }
       .btn-block:disabled { opacity: 0.5; cursor: default; }
@@ -163,11 +180,11 @@
       .chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 
       .nearby-list { display: flex; flex-direction: column; gap: 0.375rem; }
-      .nearby-scroll { max-height: 18rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.375rem; padding-right: 2px; }
+      .nearby-scroll { max-height: 14rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.375rem; padding-right: 2px; }
       .nearby-item {
         display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 0.5rem;
         border: 1px solid var(--border); background: transparent; color: var(--text);
-        border-radius: 0.375rem; padding: 0.5rem 0.75rem; text-align: left; font-size: 0.875rem;
+        border-radius: 0.375rem; padding: 0.4375rem 0.625rem; text-align: left; font-size: 0.875rem;
       }
       .nearby-item.selected { border-color: var(--accent); background: var(--surface-2); }
       .nearby-item .nm { font-weight: 500; display: block; }
@@ -235,7 +252,7 @@
       .ticket-head .left { min-width: 0; padding: 0.75rem 1rem; }
       .ticket-head .kicker { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.3em; color: rgba(255,255,255,0.55); margin: 0; }
       .ticket-head .truck {
-        font-family: var(--font-display); font-size: 34px; font-weight: 600; text-transform: uppercase;
+        font-family: var(--font-display); font-size: 30px; font-weight: 600; text-transform: uppercase;
         line-height: 1.15; letter-spacing: 0.02em; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       }
       .ticket-total {
@@ -243,9 +260,9 @@
         background: var(--accent); color: #fff; padding: 0.75rem 1rem;
       }
       .ticket-total .lbl { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.25em; }
-      .ticket-total .amt { font-family: var(--font-display); font-size: 34px; font-weight: 700; line-height: 1; }
+      .ticket-total .amt { font-family: var(--font-display); font-size: 30px; font-weight: 700; line-height: 1; }
       .ticket-total[hidden] { display: none; }
-      .ticket-route { padding: 1rem; }
+      .ticket-route { padding: 0.875rem; }
       .stop-tag {
         display: inline-flex; height: 1.5rem; min-width: 2.75rem; align-items: center; justify-content: center;
         border-radius: 0.25rem; padding: 0 0.375rem; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600;
@@ -256,27 +273,27 @@
       .stop-when { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
       .stop-when .win { font-weight: 400; color: var(--ticket-dim); text-transform: none; }
       .stop-place { margin: 0.375rem 0 0; padding-left: 54px; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
-      .stop-place .city { font-size: 26px; font-weight: 600; line-height: 1; }
+      .stop-place .city { font-size: 24px; font-weight: 600; line-height: 1; }
       .stop-place .city.empty { color: #b6bbc2; }
       .stop-place .zip { font-family: var(--font-mono); font-size: 1rem; color: var(--ticket-dim); }
       .connector {
-        margin: 0.25rem 0 0.25rem 21px; height: 1.75rem; display: flex; align-items: center;
+        margin: 0.25rem 0 0.25rem 21px; height: 1.375rem; display: flex; align-items: center;
         border-left: 2px dashed #c8ccd2; padding-left: 1rem; color: var(--accent);
       }
       .ticket-stats {
         display: grid; grid-template-columns: repeat(3, 1fr); background: #f1f2f4;
-        padding: 0.75rem 0.5rem; text-align: center;
+        padding: 0.625rem 0.5rem; text-align: center;
       }
       .ticket-stats > div + div { border-left: 1px solid #e2e4e8; }
       .ticket-stats .sl { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; color: var(--ticket-dim); margin: 0; }
-      .ticket-stats .sv { font-family: var(--font-mono); font-size: 1.125rem; font-weight: 600; margin: 0.125rem 0 0; }
+      .ticket-stats .sv { font-family: var(--font-mono); font-size: 1.0625rem; font-weight: 600; margin: 0.125rem 0 0; }
       .ticket-notes {
-        border-top: 1px dashed #d5d8dd; padding: 0.75rem 1rem; font-size: 0.875rem; color: var(--ticket-dim); margin: 0;
+        border-top: 1px dashed #d5d8dd; padding: 0.625rem 0.875rem; font-size: 0.875rem; color: var(--ticket-dim); margin: 0;
       }
       .ticket-notes .nl { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; }
       .ticket-notes[hidden] { display: none; }
       .ticket-load {
-        border-top: 1px dashed #d5d8dd; padding: 0.75rem 1rem; font-size: 0.875rem; color: var(--ticket-ink); margin: 0;
+        border-top: 1px dashed #d5d8dd; padding: 0.625rem 0.875rem; font-size: 0.875rem; color: var(--ticket-ink); margin: 0;
       }
       .ticket-load .nl { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.2em; color: var(--ticket-dim); }
       .ticket-load[hidden] { display: none; }
@@ -287,26 +304,26 @@
       }
       pre.share {
         white-space: pre-wrap; word-break: break-word; border-radius: var(--radius);
-        border: 1px solid var(--border); background: var(--surface); padding: 1rem;
-        font-family: var(--font-mono); font-size: 0.875rem; line-height: 1.6; color: var(--text); margin: 0;
+        border: 1px solid var(--border); background: var(--surface); padding: 0.875rem;
+        font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.55; color: var(--text); margin: 0;
       }
       .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.625rem; }
       .btn-copy {
-        grid-column: span 2; display: flex; min-height: 3rem; align-items: center; justify-content: center; gap: 0.5rem;
+        grid-column: span 2; display: flex; min-height: 2.75rem; align-items: center; justify-content: center; gap: 0.5rem;
         border: none; border-radius: 0.375rem; background: var(--accent); color: var(--accent-ink);
-        padding: 0.75rem; font-size: 1rem; font-weight: 600;
+        padding: 0.625rem; font-size: 1rem; font-weight: 600;
       }
       .btn-act {
         display: flex; min-height: 2.25rem; align-items: center; justify-content: center; gap: 0.5rem;
         border: 1px solid var(--border); background: var(--surface); color: var(--text);
-        border-radius: 0.375rem; padding: 0.625rem 0.75rem; font-weight: 600; font-size: 1rem;
+        border-radius: 0.375rem; padding: 0.5rem 0.75rem; font-weight: 600; font-size: 1rem;
       }
       .btn-act:disabled { opacity: 0.5; }
       .btn-save { grid-column: span 2; }
       .save-note { padding: 0 0.25rem; font-size: 0.875rem; color: var(--dim); margin: 0; }
 
       /* recent loads */
-      .recent { margin-top: 2.5rem; }
+      .recent { margin-top: 1.5rem; }
       .recent h2 {
         font-family: var(--font-mono); font-size: 0.75rem; font-weight: 500;
         text-transform: uppercase; letter-spacing: 0.22em; color: var(--dim); margin: 0; padding: 0 0.25rem;
@@ -366,97 +383,91 @@
           </div>
 
           <section class="card">
-            <h2>Truck</h2>
+            <h2>Truck &amp; broker</h2>
             <div class="stack">
-              <div class="grid2">
-                <label class="field">
+              <div class="row-flex">
+                <label class="field f12">
                   <span>Truck type</span>
                   <select class="input" id="truckType" aria-label="Truck type"></select>
                 </label>
-                <label class="field">
+                <label class="field f-narrow">
                   <span>Length (ft)</span>
                   <input class="input mono" id="truckLength" type="text" inputmode="decimal" placeholder="e.g. 53" autocomplete="off" aria-label="Truck length in feet" />
                 </label>
-              </div>
-              <label class="field" id="customTruckWrap" hidden>
+                <label class="field f1" id="customTruckWrap" hidden>
                 <span>Custom truck type</span>
                 <input class="input" id="customTruckType" type="text" placeholder="e.g. Gooseneck, Sprinter Van, RGN…" maxlength="48" autocomplete="off" aria-label="Custom truck type" />
-              </label>
-            </div>
-          </section>
-
-          <section class="card">
-            <h2>Broker</h2>
-            <div class="stack">
-              <label class="field">
-                <span>Broker</span>
-                <select class="input" id="brokerSelect" aria-label="Broker"></select>
-              </label>
+                </label>
+                <label class="field f15">
+                  <span>Broker</span>
+                  <select class="input" id="brokerSelect" aria-label="Broker"></select>
+                </label>
+              </div>
             </div>
           </section>
 
           <section class="card">
             <h2>Load details</h2>
             <div class="stack">
-              <div class="grid2">
-                <label class="field">
-                  <span>Weight capacity (lbs)</span>
+              <div class="row-flex">
+                <label class="field f1">
+                  <span>Weight (lbs)</span>
                   <input class="input mono" id="loadWeight" type="text" inputmode="decimal" placeholder="42,000" autocomplete="off" aria-label="Weight carrying capacity in pounds" />
                 </label>
-                <label class="field">
-                  <span>Commodity type</span>
+                <label class="field f15">
+                  <span>Commodity</span>
                   <select class="input" id="commoditySelect" aria-label="Commodity type"></select>
                 </label>
-              </div>
-              <label class="field" id="customCommodityWrap" hidden>
+                <label class="field f1" id="customCommodityWrap" hidden>
                 <span>Custom commodity</span>
                 <input class="input" id="customCommodity" type="text" placeholder="e.g. Auto parts, Hazmat, Oversize load…" maxlength="60" autocomplete="off" aria-label="Custom commodity type" />
-              </label>
+                </label>
+              </div>
             </div>
           </section>
 
           <section class="card">
             <h2>Pickup</h2>
             <div class="stack">
-              <div class="grid2">
-                <label class="field">
-                  <span>Pickup date</span>
+              <div class="row-flex">
+                <label class="field f12">
+                  <span>Date</span>
                   <span class="date-wrap">
                     <input class="input" id="puDate" type="date" aria-label="Pickup date" />
                     <span class="cal-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg></span>
                   </span>
                 </label>
-                <label class="field">
+                <label class="field f1">
                   <span>Time window</span>
                   <input class="input" id="puWindow" type="text" placeholder="08:00 – 12:00" aria-label="Pickup time window" />
                 </label>
-              </div>
-              <div class="seg" role="group" aria-label="Pickup entry mode">
-                <button type="button" id="puModeZipBtn" aria-pressed="true">By ZIP</button>
-                <button type="button" id="puModeCityBtn" aria-pressed="false">By city name</button>
+                <div class="seg f15 align-end" role="group" aria-label="Pickup entry mode">
+                  <button type="button" id="puModeZipBtn" aria-pressed="true">By ZIP</button>
+                  <button type="button" id="puModeCityBtn" aria-pressed="false">By city name</button>
+                </div>
               </div>
 
               <div id="puZipPane" class="stack" style="margin-top:0">
-              <label class="field">
-                <span>Pickup ZIP code</span>
-                <input class="input mono" id="puZip" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="60601" aria-label="Pickup ZIP code" />
-              </label>
-              <p class="hint" id="puLookupHint" hidden></p>
-              <div class="grid-city">
-                <label class="field">
-                  <span>Pickup city</span>
-                  <input class="input" id="puCity" type="text" placeholder="Chicago" aria-label="Pickup city" />
-                </label>
-                <label class="field">
-                  <span>State</span>
-                  <input class="input mono upper" id="puState" type="text" maxlength="2" placeholder="IL" aria-label="Pickup state" />
-                </label>
-              </div>
+                <div class="row-zip">
+                  <label class="field">
+                    <span>ZIP code</span>
+                    <input class="input mono" id="puZip" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="60601" aria-label="Pickup ZIP code" />
+                  </label>
+                  <label class="field">
+                    <span>City</span>
+                    <input class="input" id="puCity" type="text" placeholder="Chicago" aria-label="Pickup city" />
+                  </label>
+                  <label class="field">
+                    <span>State</span>
+                    <input class="input mono upper" id="puState" type="text" maxlength="2" placeholder="IL" aria-label="Pickup state" />
+                  </label>
+                </div>
+                <p class="hint" id="puLookupHint" hidden></p>
               </div>
 
-              <div id="puCityPane" class="stack" style="margin-top:0" hidden>
-                <div>
-                  <span class="field-label">Pickup state</span>
+              <div id="puCityPane" class="row-flex" style="margin-top:0" hidden>
+                <div class="f1">
+                  <span class="field-label">State</span>
                   <div class="picker" id="puStatePicker">
                     <button type="button" class="input picker-btn" id="puStatePickerBtn" aria-label="Pickup state" aria-haspopup="listbox" aria-expanded="false">
                       <span id="puStatePickerLabel" class="placeholder">Select a state…</span>
@@ -471,14 +482,14 @@
                     </div>
                   </div>
                 </div>
-                <p class="hint" id="puCitiesLoading" role="status" hidden></p>
-                <div id="puCitiesFailed" hidden>
+                <p class="hint f1 align-end" id="puCitiesLoading" role="status" hidden></p>
+                <div class="f1" id="puCitiesFailed" hidden>
                   <p class="warn" id="puCitiesFailedText"></p>
                   <div style="margin-top:0.5rem">
                     <button type="button" class="btn-small" id="puCitiesRetryBtn" style="color:var(--text);font-weight:500">Retry loading cities</button>
                   </div>
                 </div>
-                <div id="puCitySelectWrap" class="stack" style="margin-top:0" hidden>
+                <div id="puCitySelectWrap" class="grid2 f2" style="margin-top:0" hidden>
                   <div>
                     <span class="field-label">Search cities</span>
                     <div class="filter-box">
@@ -490,7 +501,7 @@
                     <span id="puCitySelectLabel">Pickup city</span>
                     <select class="input" id="puCitySelect" aria-label="Pickup city"></select>
                   </label>
-                  <p class="warn" id="puCityFilterEmpty" hidden></p>
+                  <p class="warn" id="puCityFilterEmpty" style="grid-column:1/-1" hidden></p>
                 </div>
               </div>
 
@@ -505,17 +516,17 @@
                   </span>
                   <button type="button" class="btn-small" id="presClearBtn">Clear</button>
                 </div>
-                <div class="grid-city">
-                  <label class="field">
+                <div class="row-flex">
+                  <label class="field f12">
                     <span>Presented city</span>
                     <input class="input" id="presCity" type="text" placeholder="e.g. Evanston" aria-label="Presented pickup city" />
                   </label>
-                  <label class="field">
+                  <label class="field f-state">
                     <span>State</span>
                     <input class="input mono upper" id="presState" type="text" maxlength="2" placeholder="IL" aria-label="Presented pickup state" />
                   </label>
+                  <button type="button" class="btn-block f15 align-end" id="nearbyBtn">Find cities within 100 mi</button>
                 </div>
-                <button type="button" class="btn-block" id="nearbyBtn">Find cities within 100 mi of pickup</button>
                 <p class="warn" id="nearbyError" hidden>Nearby cities couldn't load</p>
                 <div class="nearby-list" id="nearbyList" hidden>
                   <button type="button" class="nearby-item" id="exactCityBtn">
@@ -539,34 +550,32 @@
           <section class="card">
             <h2>Drop-off</h2>
             <div class="stack">
-              <div class="grid2">
-                <label class="field">
-                  <span>Drop-off date</span>
+              <div class="row-flex">
+                <label class="field f12">
+                  <span>Date</span>
                   <span class="date-wrap">
                     <input class="input" id="doDate" type="date" aria-label="Drop-off date" />
                     <span class="cal-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18"/></svg></span>
                   </span>
                 </label>
-                <label class="field">
+                <label class="field f1">
                   <span>Time window</span>
                   <input class="input" id="doWindow" type="text" placeholder="By 17:00" aria-label="Drop-off time window" />
                 </label>
-              </div>
-
-              <div class="seg" role="group" aria-label="Drop-off entry mode">
-                <button type="button" id="modeZipBtn" aria-pressed="true">By ZIP</button>
-                <button type="button" id="modeCityBtn" aria-pressed="false">By city name</button>
+                <div class="seg f15 align-end" role="group" aria-label="Drop-off entry mode">
+                  <button type="button" id="modeZipBtn" aria-pressed="true">By ZIP</button>
+                  <button type="button" id="modeCityBtn" aria-pressed="false">By city name</button>
+                </div>
               </div>
 
               <div id="doZipPane" class="stack" style="margin-top:0">
-                <label class="field">
-                  <span>Drop-off ZIP code</span>
-                  <input class="input mono" id="doZip" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="75201" aria-label="Drop-off ZIP code" />
-                </label>
-                <p class="hint" id="doLookupHint" hidden></p>
-                <div class="grid-city">
+                <div class="row-zip">
                   <label class="field">
-                    <span>Drop-off city</span>
+                    <span>ZIP code</span>
+                    <input class="input mono" id="doZip" type="text" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="75201" aria-label="Drop-off ZIP code" />
+                  </label>
+                  <label class="field">
+                    <span>City</span>
                     <input class="input" id="doCity" type="text" placeholder="Dallas" aria-label="Drop-off city" />
                   </label>
                   <label class="field">
@@ -574,11 +583,12 @@
                     <input class="input mono upper" id="doState" type="text" maxlength="2" placeholder="TX" aria-label="Drop-off state" />
                   </label>
                 </div>
+                <p class="hint" id="doLookupHint" hidden></p>
               </div>
 
-              <div id="doCityPane" class="stack" style="margin-top:0" hidden>
-                <div>
-                  <span class="field-label">Drop-off state</span>
+              <div id="doCityPane" class="row-flex" style="margin-top:0" hidden>
+                <div class="f1">
+                  <span class="field-label">State</span>
                   <div class="picker" id="statePicker">
                     <button type="button" class="input picker-btn" id="statePickerBtn" aria-label="Drop-off state" aria-haspopup="listbox" aria-expanded="false">
                       <span id="statePickerLabel" class="placeholder">Select a state…</span>
@@ -593,16 +603,16 @@
                     </div>
                   </div>
                 </div>
-                <p class="hint" id="citiesLoading" role="status" hidden></p>
-                <div id="citiesFailed" hidden>
+                <p class="hint f1 align-end" id="citiesLoading" role="status" hidden></p>
+                <div class="f1" id="citiesFailed" hidden>
                   <p class="warn" id="citiesFailedText"></p>
                   <div style="margin-top:0.5rem">
                     <button type="button" class="btn-small" id="citiesRetryBtn" style="color:var(--text);font-weight:500">Retry loading cities</button>
                   </div>
                 </div>
-                <div id="citySelectWrap" class="stack" style="margin-top:0" hidden>
+                <div id="citySelectWrap" class="grid2 f2" style="margin-top:0" hidden>
                   <div>
-                    <span class="field-label">Filter cities</span>
+                    <span class="field-label">Search cities</span>
                     <div class="filter-box">
                       <svg class="ic dim-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                       <input id="cityFilter" type="text" autocomplete="off" placeholder="Search" aria-label="Filter drop-off cities" />
@@ -612,7 +622,7 @@
                     <span id="citySelectLabel">Drop-off city</span>
                     <select class="input" id="citySelect" aria-label="Drop-off city"></select>
                   </label>
-                  <p class="warn" id="cityFilterEmpty" hidden></p>
+                  <p class="warn" id="cityFilterEmpty" style="grid-column:1/-1" hidden></p>
                 </div>
               </div>
             </div>
@@ -621,7 +631,7 @@
           <section class="card">
             <h2>Miles &amp; rate</h2>
             <div class="stack">
-              <div class="grid2">
+              <div class="grid4">
                 <label class="field">
                   <span>Loaded miles</span>
                   <input class="input mono" id="loadedMiles" type="text" inputmode="decimal" placeholder="925" aria-label="Loaded miles" />
@@ -631,22 +641,22 @@
                   <input class="input mono" id="deadhead" type="text" inputmode="decimal" placeholder="45" aria-label="Deadhead miles" />
                 </label>
                 <label class="field">
-                  <span>Rate per mile ($)</span>
+                  <span>Rate / mile ($)</span>
                   <input class="input mono" id="ratePerMile" type="text" inputmode="decimal" placeholder="2.70" aria-label="Rate per mile in dollars" />
                 </label>
                 <label class="field">
-                  <span>Total rate ($)</span>
+                  <span>Total ($)</span>
                   <input class="input mono" id="totalRate" type="text" inputmode="decimal" placeholder="2,500" aria-label="Total rate in dollars" />
                 </label>
               </div>
               <p class="hint" id="routeStatus" role="status" hidden></p>
-              <div>
-                <button type="button" class="btn-small" id="recalcBtn" style="color:var(--text);font-weight:500" disabled>Recalculate road miles</button>
+              <div class="row-flex">
+                <label class="field f2">
+                  <span>Notes</span>
+                  <input class="input" id="notes" type="text" placeholder="e.g. FCFS, tarps required, no touch freight" aria-label="Notes" />
+                </label>
+                <button type="button" class="btn-small align-end" id="recalcBtn" style="color:var(--text);font-weight:500" disabled>Recalculate miles</button>
               </div>
-              <label class="field">
-                <span>Notes</span>
-                <input class="input" id="notes" type="text" placeholder="e.g. FCFS, tarps required, no touch freight" aria-label="Notes" />
-              </label>
             </div>
           </section>
         </div>
@@ -943,47 +953,54 @@
         return { miles: parseNum(form.loadedMiles), deadhead: parseNum(form.deadhead), rpm: parseNum(form.ratePerMile), total: parseNum(form.totalRate), weight: parseNum(form.loadWeight) };
       }
       function buildShareText() {
-        /* Clean plain-text format — NO asterisks or markdown symbols, so the
-           copied text looks exactly the same everywhere it is pasted
-           (WhatsApp, email, load board, SMS). Emphasis comes from CAPS,
-           emoji markers, spacing and the frame line, not from *bold* codes
-           that used to leak into the clipboard as stray * characters. */
+        /* Plain dispatcher style, the way a person types a load option in
+           WhatsApp: truck and route first, then short labelled lines.
+           No emoji, no frame lines, no ALL-CAPS headings, and empty fields
+           are simply left out instead of printing placeholders. */
         var n = nums();
-        var rule = "━━━━━━━━━━━━━━━━━━━";
-        var puWhen = [fmtDate(form.puDate) || "Date TBD", form.puWindow.trim()].filter(Boolean).join(" · ");
-        var doWhen = [fmtDate(form.doDate) || "Date TBD", form.doWindow.trim()].filter(Boolean).join(" · ");
-        var lines = [
-          rule,
-          "🚛 " + truckDisplayName().toUpperCase() + " — LOAD OPTION",
-          rule
-        ];
-        if (brokerLine()) lines.push("", "🏢 Broker: " + brokerLine());
-        lines.push(
-          "",
-          "📍 PICKUP",
-          presentedPlace(),
-          puWhen,
-          "",
-          "🏁 DROP-OFF",
-          placeLine(form.doCity, form.doState, form.doZip),
-          doWhen
-        );
-        var loadLines = [];
-        if (n.weight != null) loadLines.push("Weight: " + fmtNum(n.weight) + " lbs");
-        else if (String(form.loadWeight || "").trim()) loadLines.push("Weight: " + String(form.loadWeight).trim());
-        if (effectiveCommodity()) loadLines.push("Commodity: " + effectiveCommodity());
-        if (loadLines.length) lines.push("", loadLines.join("\n"));
-        var specs = [];
-        if (n.miles != null) specs.push("Loaded Miles: " + fmtNum(n.miles) + " mi");
-        if (n.deadhead != null) specs.push("Deadhead: " + fmtNum(n.deadhead) + " mi");
-        if (specs.length) lines.push("", specs.join("\n"));
-        var money = [];
-        if (n.rpm != null) money.push("Rate: " + fmtRate(n.rpm) + "/mi");
-        if (n.total != null) money.push("💰 TOTAL: " + fmtMoney(n.total));
-        if (money.length) lines.push("", money.join("\n"));
-        if (form.notes.trim()) lines.push("", "📝 Notes: " + form.notes.trim());
-        lines.push("", rule);
-        return lines.join("\n");
+        var puPlace = presentedPlace();
+        var doPlace = placeLine(form.doCity, form.doState, form.doZip);
+        var puKnown = puPlace !== "\u2014", doKnown = doPlace !== "\u2014";
+        var puWhen = [fmtDate(form.puDate), form.puWindow.trim()].filter(Boolean).join(", ");
+        var doWhen = [fmtDate(form.doDate), form.doWindow.trim()].filter(Boolean).join(", ");
+
+        var head = [truckDisplayName()];
+        if (puKnown && doKnown) head.push(puPlace + " to " + doPlace);
+
+        var stops = [];
+        if (puKnown && doKnown) {
+          if (puWhen) stops.push("Pickup: " + puWhen);
+          if (doWhen) stops.push("Drop-off: " + doWhen);
+        } else {
+          var puLine = [puKnown ? puPlace : "", puWhen].filter(Boolean).join(" \u2014 ");
+          var doLine = [doKnown ? doPlace : "", doWhen].filter(Boolean).join(" \u2014 ");
+          if (puLine) stops.push("Pickup: " + puLine);
+          if (doLine) stops.push("Drop-off: " + doLine);
+        }
+
+        var details = [];
+        if (n.weight != null) details.push("Weight: " + fmtNum(n.weight) + " lbs");
+        else if (String(form.loadWeight || "").trim()) details.push("Weight: " + String(form.loadWeight).trim());
+        if (effectiveCommodity()) details.push("Commodity: " + effectiveCommodity());
+        if (n.miles != null && n.deadhead != null) details.push("Miles: " + fmtNum(n.miles) + " loaded, " + fmtNum(n.deadhead) + " DH");
+        else if (n.miles != null) details.push("Miles: " + fmtNum(n.miles));
+        else if (n.deadhead != null) details.push("Deadhead: " + fmtNum(n.deadhead) + " mi");
+        if (n.total != null && n.rpm != null) details.push("Rate: " + fmtMoney(n.total) + " (" + fmtRate(n.rpm) + "/mi)");
+        else if (n.total != null) details.push("Rate: " + fmtMoney(n.total));
+        else if (n.rpm != null) details.push("Rate: " + fmtRate(n.rpm) + "/mi");
+
+        var tail = [];
+        var bName = String(form.brokerName || "").trim();
+        if (bName) {
+          var bMc = String(form.brokerMc || "").trim();
+          tail.push("Broker: " + bName + (bMc ? " (MC " + bMc + ")" : ""));
+        }
+        if (form.notes.trim()) tail.push("Notes: " + form.notes.trim());
+
+        return [head, stops, details, tail]
+          .filter(function (group) { return group.length; })
+          .map(function (group) { return group.join("\n"); })
+          .join("\n\n");
       }
 
       var toastTimer = null;
@@ -1049,7 +1066,7 @@
         }
         els.recalcBtn.disabled = !(/^\d{5}$/.test(form.puZip) && /^\d{5}$/.test(form.doZip)) || routeState.kind === "loading";
         els.nearbyBtn.disabled = !/^\d{5}$/.test(form.puZip) || nearbyState.kind === "loading";
-        els.nearbyBtn.textContent = nearbyState.kind === "loading" ? "Searching…" : "Find cities within " + NEARBY_RADIUS_MI + " mi of pickup";
+        els.nearbyBtn.textContent = nearbyState.kind === "loading" ? "Searching…" : "Find cities within " + NEARBY_RADIUS_MI + " mi";
         renderRouteStatus();
         renderNearby();
         renderCityPane();
