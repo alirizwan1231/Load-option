@@ -272,7 +272,9 @@
       .stop-line { display: flex; align-items: center; gap: 0.625rem; }
       .stop-when { font-family: var(--font-mono); font-size: 0.875rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
       .stop-when .win { font-weight: 400; color: var(--ticket-dim); text-transform: none; }
-      .stop-place { margin: 0.375rem 0 0; padding-left: 54px; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+      .stop-place { margin: 0.375rem 0 0; padding-left: 54px; display: flex; align-items: center; gap: 0.375rem; flex-wrap: wrap; }
+      .stop-place .pin-ic { width: 1.25rem; height: 1.25rem; flex-shrink: 0; color: var(--accent); }
+      .stop-place .pin-ic.drop { color: #14161a; }
       .stop-place .city { font-size: 24px; font-weight: 600; line-height: 1; }
       .stop-place .city.empty { color: #b6bbc2; }
       .stop-place .zip { font-family: var(--font-mono); font-size: 1rem; color: var(--ticket-dim); }
@@ -680,7 +682,7 @@
                   <span class="stop-tag tag-pu">PU</span>
                   <span class="stop-when" id="tkPuWhen">Date TBD</span>
                 </div>
-                <p class="stop-place"><span class="city empty" id="tkPuCity">City, ST</span><span class="zip" id="tkPuZip"></span></p>
+                <p class="stop-place"><svg class="pin-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="city empty" id="tkPuCity">City, ST</span><span class="zip" id="tkPuZip"></span></p>
               </div>
               <div class="connector">
                 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
@@ -690,7 +692,7 @@
                   <span class="stop-tag tag-do">DROP</span>
                   <span class="stop-when" id="tkDoWhen">Date TBD</span>
                 </div>
-                <p class="stop-place"><span class="city empty" id="tkDoCity">City, ST</span><span class="zip" id="tkDoZip"></span></p>
+                <p class="stop-place"><svg class="pin-ic drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span class="city empty" id="tkDoCity">City, ST</span><span class="zip" id="tkDoZip"></span></p>
               </div>
             </div>
             <div class="ticket-stats">
@@ -953,36 +955,38 @@
         return { miles: parseNum(form.loadedMiles), deadhead: parseNum(form.deadhead), rpm: parseNum(form.ratePerMile), total: parseNum(form.totalRate), weight: parseNum(form.loadWeight) };
       }
       function buildShareText() {
-        /* Plain dispatcher style, the way a person types a load option in
-           WhatsApp: truck and route first, then short labelled lines.
-           No emoji, no frame lines, no ALL-CAPS headings, and empty fields
-           are simply left out instead of printing placeholders. */
+        /* Load-option style, the way a dispatcher posts a load in WhatsApp:
+           a LOAD OPTION header with the truck, then a location-pin block for
+           pickup and one for drop-off (place first, date under it), then the
+           load details. The pin is the only icon — no frame lines, no other
+           emoji, no asterisk bold — and empty fields are simply left out
+           instead of printing placeholders. */
+        var PIN = "\uD83D\uDCCD"; /* 📍 */
         var n = nums();
         var puPlace = presentedPlace();
         var doPlace = placeLine(form.doCity, form.doState, form.doZip);
         var puKnown = puPlace !== "\u2014", doKnown = doPlace !== "\u2014";
-        var puWhen = [fmtDate(form.puDate), form.puWindow.trim()].filter(Boolean).join(", ");
-        var doWhen = [fmtDate(form.doDate), form.doWindow.trim()].filter(Boolean).join(", ");
+        var puWhen = [fmtDate(form.puDate), form.puWindow.trim()].filter(Boolean).join(" \u00B7 ");
+        var doWhen = [fmtDate(form.doDate), form.doWindow.trim()].filter(Boolean).join(" \u00B7 ");
 
-        var head = [truckDisplayName()];
-        if (puKnown && doKnown) head.push(puPlace + " to " + doPlace);
+        var head = ["LOAD OPTION", truckDisplayName()];
 
-        var stops = [];
-        if (puKnown && doKnown) {
-          if (puWhen) stops.push("Pickup: " + puWhen);
-          if (doWhen) stops.push("Drop-off: " + doWhen);
-        } else {
-          var puLine = [puKnown ? puPlace : "", puWhen].filter(Boolean).join(" \u2014 ");
-          var doLine = [doKnown ? doPlace : "", doWhen].filter(Boolean).join(" \u2014 ");
-          if (puLine) stops.push("Pickup: " + puLine);
-          if (doLine) stops.push("Drop-off: " + doLine);
+        function stopBlock(label, place, known, when) {
+          if (!known && !when) return "";
+          var lines = [PIN + " " + label + ": " + (known ? place : when)];
+          if (known && when) lines.push("Date: " + when);
+          return lines.join("\n");
         }
+        var stops = [
+          stopBlock("Pickup", puPlace, puKnown, puWhen),
+          stopBlock("Drop-off", doPlace, doKnown, doWhen)
+        ].filter(Boolean);
 
         var details = [];
         if (n.weight != null) details.push("Weight: " + fmtNum(n.weight) + " lbs");
         else if (String(form.loadWeight || "").trim()) details.push("Weight: " + String(form.loadWeight).trim());
         if (effectiveCommodity()) details.push("Commodity: " + effectiveCommodity());
-        if (n.miles != null && n.deadhead != null) details.push("Miles: " + fmtNum(n.miles) + " loaded, " + fmtNum(n.deadhead) + " DH");
+        if (n.miles != null && n.deadhead != null) details.push("Miles: " + fmtNum(n.miles) + " loaded \u00B7 " + fmtNum(n.deadhead) + " DH");
         else if (n.miles != null) details.push("Miles: " + fmtNum(n.miles));
         else if (n.deadhead != null) details.push("Deadhead: " + fmtNum(n.deadhead) + " mi");
         if (n.total != null && n.rpm != null) details.push("Rate: " + fmtMoney(n.total) + " (" + fmtRate(n.rpm) + "/mi)");
@@ -997,9 +1001,8 @@
         }
         if (form.notes.trim()) tail.push("Notes: " + form.notes.trim());
 
-        return [head, stops, details, tail]
-          .filter(function (group) { return group.length; })
-          .map(function (group) { return group.join("\n"); })
+        return [head.join("\n"), stops.join("\n\n"), details.join("\n"), tail.join("\n")]
+          .filter(Boolean)
           .join("\n\n");
       }
 
@@ -1920,14 +1923,24 @@
             c.fillStyle = INK; c.font = '600 15px "IBM Plex Mono", monospace';
             c.fillText(date.toUpperCase(), 100, y + 18);
             var place = [city.trim(), state.trim()].filter(Boolean).join(", ");
+            /* location pin beside the city, same as the ticket preview:
+               a filled circle over a triangle tip, white centre dot */
+            var pinCx = 38, pinCy = y + 53;
+            c.fillStyle = tagColor;
+            c.beginPath();
+            c.moveTo(pinCx - 7, pinCy + 2); c.lineTo(pinCx + 7, pinCy + 2); c.lineTo(pinCx, pinCy + 15);
+            c.closePath(); c.fill();
+            c.beginPath(); c.arc(pinCx, pinCy - 2, 9, 0, Math.PI * 2); c.fill();
+            c.fillStyle = "#ffffff";
+            c.beginPath(); c.arc(pinCx, pinCy - 2, 3.5, 0, Math.PI * 2); c.fill();
             c.font = "600 31px Archivo, sans-serif";
             c.fillStyle = place ? INK : "#b6bbc2";
             var label = place || "City, ST";
-            c.fillText(label, 28, y + 68);
+            c.fillText(label, 56, y + 68);
             if (zip) {
               var w = c.measureText(label).width;
               c.fillStyle = DIM; c.font = '500 19px "IBM Plex Mono", monospace';
-              c.fillText(zip, 28 + w + 12, y + 68);
+              c.fillText(zip, 56 + w + 12, y + 68);
             }
           }
           var puDate = (fmtDate(form.puDate) || "Date TBD") + (form.puWindow.trim() ? " · " + form.puWindow.trim() : "");
